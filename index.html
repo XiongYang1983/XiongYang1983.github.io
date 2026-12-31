@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Xiong Yang, Associate Professor at Tianjin University. Research in adaptive dynamic programming, reinforcement learning, and neural network control.">
+<title>Xiong Yang · Tianjin University</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f8f7f2;
+  --ink: #172a27;
+  --muted: #4e6059;
+  --green: #285f51;
+  --rule: #d6dcd2;
+  --dark: #102a25;
+  --lime: #d6edab;
+  --serif: Georgia, 'Times New Roman', serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 system-ui, sans-serif; }
+a { color: inherit; }
+a:focus-visible, summary:focus-visible { outline: 2px solid #499272; outline-offset: 5px; }
+.skip { position: fixed; z-index: 5; top: .5rem; left: .5rem; transform: translateY(-150%); background: white; padding: .5rem 1rem; }
+.skip:focus { transform: none; }
+.wrap { width: min(1200px, calc(100% - 80px)); margin-inline: auto; }
+.header { position: sticky; top: 0; z-index: 2; border-bottom: 1px solid var(--rule); background: var(--paper); }
+.bar { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; font: 600 1.27rem var(--serif); white-space: nowrap; }
+.monogram { display: grid; place-items: center; width: 34px; height: 34px; color: var(--lime); background: var(--dark); font: .69rem system-ui, sans-serif; letter-spacing: .08em; }
+.nav { display: flex; flex-wrap: wrap; gap: clamp(.8rem, 2.8vw, 2.3rem); align-items: center; }
+.nav a { font-size: .85rem; font-weight: 600; text-decoration: none; }
+.nav a:hover, .text-link:hover, .paper:hover h3 { color: var(--green); text-decoration: underline; text-underline-offset: .25em; }
+section[id], main[id] { scroll-margin-top: 100px; }
+.hero { display: grid; grid-template-columns: 1fr 1.04fr; align-items: center; gap: clamp(2rem, 6vw, 6rem); padding-block: clamp(3.5rem, 7vw, 6.4rem); }
+.eyebrow, .figure-top, .figure-caption { font-size: .72rem; letter-spacing: .12em; font-weight: 650; text-transform: uppercase; }
+.eyebrow { color: var(--green); margin: 0 0 .8rem; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.1; }
+h1 { font-size: clamp(3.5rem, 8vw, 7.5rem); letter-spacing: -.075em; margin-bottom: 1rem; }
+.role { margin-bottom: .12rem; font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: 600; }
+.school, .intro, .subtle { color: var(--muted); }
+.school { margin-bottom: 1.35rem; }
+.intro { max-width: 42ch; margin-bottom: 2rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.25rem; }
+.button { display: inline-flex; min-height: 46px; align-items: center; gap: 1.2rem; background: var(--dark); color: white; text-decoration: none; padding: .65rem 1.05rem; font-size: .88rem; font-weight: 600; }
+.button:hover { background: var(--green); }
+.text-link { font-size: .88rem; font-weight: 650; text-decoration: none; }
+.figure { margin: 0; background: var(--dark); color: #d6e7db; padding: 1.25rem 1.4rem 1rem; }
+.figure-top { display: flex; align-items: center; gap: .65rem; }
+.figure-top::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); }
+canvas { display: block; width: 100%; aspect-ratio: 1.43; }
+.figure-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem 1rem; border-top: 1px solid #3f574f; padding-top: .8rem; font-size: .65rem; }
+.section { border-top: 1px solid var(--rule); padding-block: clamp(2.8rem, 6vw, 5.1rem); }
+h2 { font-size: clamp(2.45rem, 5.5vw, 4.65rem); letter-spacing: -.05em; margin-bottom: 1.4rem; }
+h3 { font-size: 1.35rem; margin-bottom: .48rem; }
+.section-grid { display: grid; grid-template-columns: 1fr 1.55fr; gap: clamp(1.4rem, 6vw, 5rem); }
+.topics { display: grid; grid-template-columns: repeat(6, 1fr); gap: .85rem; padding: 0; list-style: none; margin: 1.7rem 0 0; }
+.topics li { grid-column: span 2; background: #eef1e8; border-top: 2px solid #8fa99a; padding: 1.2rem 1.25rem; }
+.topics li:nth-child(n+4) { grid-column: span 3; }
+.topics p, .timeline p { margin-bottom: 0; font-size: .92rem; color: var(--muted); }
+.papers { list-style: none; padding: 0; margin: 0; }
+.papers li { border-top: 1px solid var(--rule); }
+.paper { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .35rem 1rem; padding: 1rem 0; text-decoration: none; }
+.paper h3 { margin: 0; font-size: 1.35rem; }
+.paper .journal { font-size: .78rem; color: var(--muted); }
+.arrow { grid-column: 2; grid-row: 1 / span 2; color: var(--green); font-size: 1.15rem; }
+.book { margin-top: 1.2rem; background: #e9efe5; padding: .35rem 1.15rem; }
+.book .paper { padding-block: .85rem; }
+.background-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.4rem, 6vw, 5rem); }
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { border-top: 1px solid var(--rule); padding: 1rem 0; }
+.timeline time, .timeline .dates { display: block; margin-bottom: .35rem; color: var(--green); font-size: .76rem; font-weight: 700; letter-spacing: .035em; }
+.cluster { margin-top: 2rem; }
+.membership { margin: 0; padding-left: 1.1rem; }
+.membership li { margin-bottom: .35rem; }
+.contact { background: var(--dark); color: #fff; padding-block: 3.7rem; }
+.contact .eyebrow, .contact a { color: var(--lime); }
+.contact h2 { margin-bottom: 1rem; }
+.contact address { font-style: normal; }
+.contact address p:last-child { margin-bottom: 0; }
+.email { font-size: clamp(1.15rem, 3vw, 1.7rem); text-underline-offset: .25em; overflow-wrap: anywhere; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .65rem 1.4rem; padding-block: 1.1rem; font-size: .8rem; color: var(--muted); }
+.foot div { display: flex; flex-wrap: wrap; gap: .65rem 1.35rem; }
+@media (max-width: 840px) {
+  .wrap { width: calc(100% - 48px); }
+  .hero { gap: 1.75rem; }
+  .topics li, .topics li:nth-child(n+4) { grid-column: span 3; }
+  .topics li:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 680px) {
+  .wrap { width: calc(100% - 36px); }
+  .bar { flex-wrap: wrap; gap: .55rem; padding-block: .65rem; }
+  .nav { width: 100%; justify-content: space-between; column-gap: .55rem; }
+  .nav a { font-size: .78rem; }
+  .hero, .section-grid, .background-grid { grid-template-columns: 1fr; }
+  .hero { padding-block: 2.5rem; }
+  .figure { padding-inline: 1rem; }
+  .topics { grid-template-columns: 1fr; }
+  .topics li, .topics li:nth-child(n+4) { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="bar wrap">
+    <a class="brand" href="#main"><span class="monogram" aria-hidden="true">XY</span>Xiong Yang</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero wrap" aria-labelledby="name">
+    <div>
+      <p class="eyebrow">Control Theory &amp; Information Engineering</p>
+      <h1 id="name">Xiong Yang</h1>
+      <p class="role">Associate Professor, Tianjin University</p>
+      <p class="school">School of Electrical and Information Engineering</p>
+      <p class="intro">Xiong Yang studies how learning-based methods can improve the control of nonlinear systems. His work spans adaptive dynamic programming, reinforcement learning, and neural network control.</p>
+      <div class="actions">
+        <a class="button" href="#publications">View publications <span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="https://faculty.tju.edu.cn/XiongYang/en/index.htm">TJU faculty profile <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <figure class="figure">
+      <div class="figure-top">Feedback stabilization</div>
+      <canvas width="720" height="500" role="img" aria-label="State trajectories spiral inward from different initial conditions and converge at a stable equilibrium.">State trajectories converge to a stable equilibrium.</canvas>
+      <figcaption class="figure-caption"><span>Illustrative phase portrait</span><span>Stable equilibrium</span></figcaption>
+    </figure>
+  </section>
+  <section class="section wrap" id="research">
+    <h2>Research interests</h2>
+    <ul class="topics">
+      <li><h3>Computational intelligence</h3><p>Learning and adaptation in complex systems.</p></li>
+      <li><h3>Adaptive dynamic programming</h3><p>Approximate solutions to optimal control problems.</p></li>
+      <li><h3>Reinforcement learning</h3><p>Learning control policies through interaction and feedback.</p></li>
+      <li><h3>Neural network control</h3><p>Using neural networks to design controllers for nonlinear systems.</p></li>
+      <li><h3>Deep neural networks</h3><p>Learning representations of complex nonlinear relationships.</p></li>
+    </ul>
+  </section>
+  <section class="section section-grid wrap" id="publications">
+    <div>
+      <h2>Selected publications</h2>
+      <p class="subtle">Journal articles and a monograph listed in the Tianjin University faculty profile.</p>
+    </div>
+    <div>
+      <ul class="papers" aria-label="Selected journal articles">
+        <li><a class="paper" href="https://ieeexplore.ieee.org/document/8183439">
+          <h3>Reinforcement learning for event-triggered optimal neurocontrol</h3><span class="journal">IEEE Transactions on Systems, Man, and Cybernetics: Systems</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li><a class="paper" href="https://ieeexplore.ieee.org/document/8340236">
+          <h3>Event-triggered robust control using adaptive critics</h3><span class="journal">IEEE Transactions on Cybernetics</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li><a class="paper" href="https://ieeexplore.ieee.org/document/8186207">
+          <h3>Robust regulation and power system applications of adaptive dynamic programming</h3><span class="journal">IEEE Transactions on Industrial Electronics</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li><a class="paper" href="https://ieeexplore.ieee.org/document/8421755">
+          <h3>Robust stabilization with input constraints and a single adaptive critic network</h3><span class="journal">IEEE Transactions on Systems, Man, and Cybernetics: Systems</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li><a class="paper" href="https://ieeexplore.ieee.org/document/8374975">
+          <h3>Decentralized stabilization of interconnected nonlinear systems</h3><span class="journal">IEEE Transactions on Systems, Man, and Cybernetics: Systems</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      </ul>
+      <div class="book">
+        <a class="paper" href="https://faculty.tju.edu.cn/XiongYang/en/zzcg/17449/content/3161.htm">
+          <h3>Adaptive Dynamic Programming with Applications in Optimal Control</h3>
+          <span class="journal">Springer monograph · Derong Liu, Qinglai Wei, Ding Wang, Xiong Yang, and Hongliang Li</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="section wrap" id="background">
+    <h2>Academic background</h2>
+    <div class="background-grid">
+      <div>
+        <h3>Appointments</h3>
+        <ul class="timeline">
+          <li><span class="dates">May 2016 – Present</span><strong>Associate Professor, Tianjin University</strong><p>School of Electrical and Information Engineering</p></li>
+          <li><span class="dates">July 2014 – April 2016</span><strong>Assistant Professor, Institute of Automation, Chinese Academy of Sciences</strong><p>State Key Laboratory of Management and Control for Complex Systems</p></li>
+        </ul>
+        <div class="cluster">
+          <h3>Honors and awards</h3>
+          <ul class="timeline">
+            <li><time datetime="2018">2018</time><a href="https://faculty.tju.edu.cn/XiongYang/en/hjxx/17446/content/5052.htm">Outstanding Paper Award</a><p>IEEE Transactions on Neural Networks and Learning Systems</p></li>
+            <li><time datetime="2014">2014</time><a href="https://faculty.tju.edu.cn/XiongYang/en/hjxx/17446/content/5051.htm">Presidential Award of Excellence</a><p>Chinese Academy of Sciences</p></li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <h3>Education</h3>
+        <ul class="timeline">
+          <li><time datetime="2014">2014</time><strong>PhD, University of Chinese Academy of Sciences</strong><p>Control Theory and Control Engineering</p></li>
+          <li><time datetime="2011">2011</time><strong>Master’s degree, Shandong University</strong><p>Mathematics</p></li>
+          <li><time datetime="2008">2008</time><strong>Bachelor’s degree, Central China Normal University</strong><p>Mathematics and Applied Mathematics</p></li>
+        </ul>
+        <div class="cluster">
+          <h3>Professional affiliations</h3>
+          <ul class="membership">
+            <li>IEEE and the IEEE Computational Intelligence Society</li>
+            <li>Asia Pacific Neural Network Society</li>
+            <li>Chinese Association of Automation, including its committee on adaptive dynamic programming and reinforcement learning</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="contact" id="contact">
+    <div class="wrap section-grid">
+      <div><p class="eyebrow">Tianjin University</p><h2>Contact</h2></div>
+      <address>
+        <p><a class="email" href="mailto:xiong.yang@tju.edu.cn">xiong.yang@tju.edu.cn</a></p>
+        <p>School of Electrical and Information Engineering<br>92 Weijin Road, Nankai District<br>Tianjin 300072, China</p>
+      </address>
+    </div>
+  </section>
+</main>
+<footer class="foot wrap">
+  <span>Xiong Yang · Academic profile</span>
+  <div>
+    <a href="https://faculty.tju.edu.cn/XiongYang/en/index.htm">TJU English profile</a>
+    <a href="https://faculty.tju.edu.cn/166111/zh_CN/index.htm">TJU Chinese profile</a>
+    <a href="#main">Back to top ↑</a>
+  </div>
+</footer>
+<script>
+const portrait = document.querySelector('canvas');
+const context = portrait.getContext('2d');
+
+function drawPortrait() {
+  if (!context) return;
+  const width = portrait.clientWidth;
+  const height = portrait.clientHeight;
+  if (!width || !height) return;
+  const ratio = window.devicePixelRatio || 1;
+  portrait.width = Math.round(width * ratio);
+  portrait.height = Math.round(height * ratio);
+  context.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+  const centerX = width * .51;
+  const centerY = height * .51;
+  const radius = Math.min(width * .42, height * .48);
+  function project(x, y) {
+    return [centerX + radius * (1.3 * x + .42 * y), centerY + radius * (.25 * x - .82 * y)];
+  }
+  function line(x1, y1, x2, y2) {
+    context.beginPath();
+    context.moveTo(...project(x1, y1));
+    context.lineTo(...project(x2, y2));
+    context.stroke();
+  }
+  for (let i = -5; i <= 5; i++) {
+    const coordinate = i / 5;
+    context.strokeStyle = i === 0 ? '#627d70' : '#2b473d';
+    line(-1, coordinate, 1, coordinate);
+    line(coordinate, -1, coordinate, 1);
+  }
+
+  // The linear focus has exponentially decaying radius and constant angular speed.
+  for (let i = 0; i < 13; i++) {
+    const startAngle = i * 2 * Math.PI / 13;
+    const startRadius = .76 + .17 * Math.sin(i * 2.4);
+    context.beginPath();
+    for (let step = 0; step <= 170; step++) {
+      const time = step * .045;
+      const distance = startRadius * Math.exp(-.42 * time);
+      const angle = startAngle + 1.4 * time;
+      const point = project(distance * Math.cos(angle), distance * Math.sin(angle));
+      if (step === 0) context.moveTo(...point);
+      else context.lineTo(...point);
+    }
+    context.strokeStyle = i % 3 === 0 ? '#c4e49c' : '#6c9d85';
+    context.lineWidth = i % 3 === 0 ? 1.45 : .85;
+    context.stroke();
+    const start = project(startRadius * Math.cos(startAngle), startRadius * Math.sin(startAngle));
+    context.beginPath();
+    context.arc(...start, 2.25, 0, 2 * Math.PI);
+    context.fillStyle = context.strokeStyle;
+    context.fill();
+  }
+  context.beginPath();
+  context.arc(centerX, centerY, 4, 0, 2 * Math.PI);
+  context.fillStyle = '#e6f6c8';
+  context.fill();
+  context.font = '12px system-ui';
+  context.fillStyle = '#d6e7db';
+  context.fillText('x₁', ...project(1.04, -.06));
+  context.fillText('x₂', ...project(-.09, 1.04));
+}
+
+drawPortrait();
+window.addEventListener('resize', drawPortrait);
+</script>
+</body>
+</html>
